@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import Header from "@/components/layout/Header";
 import "./globals.css";
+import Footer from "@/components/layout/Footer";
+import ScrollProgress from "@/components/ui/ScrollProgress";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
@@ -44,12 +46,14 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <noscript>
-          <style>{`[data-anim="pending"]{visibility:visible!important}`}</style>
+          <style>{`[data-anim="pending"],[data-reveal="hidden"]{visibility:visible!important;opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
-      <body className="bg-background text-foreground font-sans antialiased">
+      <body className="relative bg-background text-foreground font-sans antialiased">
+        <ScrollProgress />
         <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );
